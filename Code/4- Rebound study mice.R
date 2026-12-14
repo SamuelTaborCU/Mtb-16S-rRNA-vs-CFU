@@ -540,6 +540,8 @@ summary_by_time_ordered <- study_log %>%
   filter(!is.na(Timepoint)) %>%
   group_by(Timepoint) %>%
   summarise(across(where(is.numeric), median, na.rm = TRUE), .groups = "drop") %>%
+  # Gap from the summarised medians, same calculation as Tables 1, 2 and 5
+  mutate(Gap = log1016Sreduction - log10CFUreduction) %>%
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
 write.csv(summary_by_time_ordered, file.path(stats_dir, "summary_by_time_ordered.csv"), row.names = FALSE)
